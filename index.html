@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Estabelecimentos</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Arial', sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+        .nav-links a {
+            padding: 15px 30px;
+            background: #4ecdc4;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .nav-links a:hover {
+            background: #1a535c;
+            transform: translateY(-2px);
+        }
+        .hero {
+            padding: 60px 30px;
+            text-align: center;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect fill="%23f8f9fa" width="100" height="100"/><path fill="%23e9ecef" d="M0 0L100 100"/></svg>');
+        }
+        .hero h2 {
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            color: #2d3436;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 40px;
+            background: white;
+        }
+        .stat-card {
+            text-align: center;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #ff6b6b;
+        }
+        .stat-card h3 {
+            font-size: 2.5em;
+            color: #ff6b6b;
+            margin-bottom: 10px;
+        }
+        footer {
+            background: #2d3436;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+        }
+        @media (max-width: 768px) {
+            .nav-links { flex-direction: column; align-items: center; }
+            .nav-links a { width: 200px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍻 Guia de Estabelecimentos</h1>
+            <p>Encontre os melhores bares e restaurantes da cidade</p>
+        </header>
+
+        <div class="nav-links">
+            <a href="/gallery">📷 Ver Estabelecimentos</a>
+            <a href="/add">➕ Adicionar Estabelecimento</a>
+            <a href="/health">⚡ Status do Sistema</a>
+        </div>
+
+        <div class="hero">
+            <h2>Descubra experiências gastronômicas incríveis</h2>
+            <p>Explore nossa curadoria dos melhores lugares para comer e beber</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h3>50+</h3>
+                <p>Estabelecimentos Cadastrados</p>
+            </div>
+            <div class="stat-card">
+                <h3>24/7</h3>
+                <p>Disponível Sempre</p>
+            </div>
+            <div class="stat-card">
+                <h3>100%</h3>
+                <p>Atualizado Diariamente</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2024 Guia de Estabelecimentos - Todos os direitos reservados</p>
+        </footer>
+    </div>
+</body>
+</html>

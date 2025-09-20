@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria de Estabelecimentos</title>
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #2d3436;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 25px;
+            background: #f8f9fa;
+            flex-wrap: wrap;
+        }
+        
+        .nav-links a {
+            padding: 15px 30px;
+            background: #4ecdc4;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-links a:hover {
+            background: #1a535c;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .filters {
+            padding: 25px;
+            background: #e9ecef;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .search-box {
+            flex: 1;
+            max-width: 400px;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            font-size: 16px;
+            padding-left: 45px;
+        }
+        
+        .search-box::before {
+            content: '🔍';
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            color: #666;
+        }
+        
+        .filter-select {
+            padding: 15px 20px;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            font-size: 16px;
+            background: white;
+            min-width: 200px;
+        }
+        
+        .establishments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            padding: 40px;
+            background: white;
+        }
+        
+        .establishment-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+        }
+        
+        .establishment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        .card-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .establishment-card:hover .card-image img {
+            transform: scale(1.05);
+        }
+        
+        .card-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff6b6b;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .card-content {
+            padding: 25px;
+        }
+        
+        .card-title {
+            font-size: 1.4em;
+            margin-bottom: 10px;
+            color: #2d3436;
+        }
+        
+        .card-description {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .card-details {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #555;
+        }
+        
+        .detail-item i {
+            width: 20px;
+            color: #4ecdc4;
+        }
+        
+        .card-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .action-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        
+        .btn-whatsapp {
+            background: #25d366;
+            color: white;
+        }
+        
+        .btn-call {
+            background: #4ecdc4;
+            color: white;
+        }
+        
+        .btn-map {
+            background: #ff6b6b;
+            color: white;
+        }
+        
+        .action-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: #666;
+            font-size: 1.2em;
+        }
+        
+        .loading::after {
+            content: '⏳';
+            display: block;
+            font-size: 2em;
+            margin-top: 15px;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 60px;
+            color: #666;
+        }
+        
+        .no-results h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #ff6b6b;
+        }
+        
+        footer {
+            background: #2d3436;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .establishments-grid {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            
+            .filters {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-box {
+                max-width: none;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-links a {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏪 Galeria de Estabelecimentos</h1>
+            <p>Descubra os melhores lugares da cidade</p>
+        </header>
+
+        <div class="nav-links">
+            <a href="/">🏠 Página Inicial</a>
+            <a href="/add">➕ Adicionar Estabelecimento</a>
+            <a href="/gallery">🔄 Atualizar</a>
+        </div>
+
+        <div class="filters">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Buscar estabelecimentos...">
+            </div>
+            
+            <select class="filter-select" id="typeFilter">
+                <option value="">Todos os tipos</option>
+                <option value="Bar">Bar</option>
+                <option value="Restaurante">Restaurante</option>
+                <option value="Lanchonete">Lanchonete</option>
+                <option value="Pizzaria">Pizzaria</option>
+                <option value="Churrascaria">Churrascaria</option>
+                <option value="Cafeteria">Cafeteria</option>
+            </select>
+            
+            <select class="filter-select" id="sortFilter">
+                <option value="newest">Mais recentes</option>
+                <option value="oldest">Mais antigos</option>
+                <option value="name">Nome A-Z</option>
+            </select>
+        </div>
+
+        <div id="establishmentsGrid" class="establishments-grid">
+            <div class="loading">Carregando estabelecimentos...</div>
+        </div>
+
+        <footer>
+            <p>© 2025 Guia de Estabelecimentos - Todos os direitos reservados</p>
+        </footer>
+    </div>
+
+    <script>
+        let allEstablishments = [];
+        
+        async function loadEstablishments() {
+            try {
+              const response = await fetch('/api/establishments');
+const json = await response.json();
+allEstablishments = json.data; // <- acessar o array "data"
+displayEstablishments(allEstablishments);
+
+            } catch (error) {
+                console.error('Erro ao carregar estabelecimentos:', error);
+                document.getElementById('establishmentsGrid').innerHTML = `
+                    <div class="no-results">
+                        <h3>❌ Erro ao carregar estabelecimentos</h3>
+                        <p>Tente recarregar a página</p>
+                    </div>
+                `;
+            }
+        }
+        function displayEstablishments(establishments) {
+    const grid = document.getElementById('establishmentsGrid');
+
+    if (establishments.length === 0) {
+        grid.innerHTML = `
+            <div class="no-results">
+                <h3>📭 Nenhum estabelecimento encontrado</h3>
+                <p>Seja o primeiro a cadastrar um estabelecimento!</p>
+                <a href="/add" style="display: inline-block; margin-top: 15px; padding: 12px 25px; background: #4ecdc4; color: white; text-decoration: none; border-radius: 25px;">➕ Adicionar Estabelecimento</a>
+            </div>
+        `;
+        return;
+    }
+
+    grid.innerHTML = establishments.map(est => `
+        <div class="establishment-card">
+            <div class="card-image">
+                ${est.images && est.images.length > 0 ? 
+                    `<img src="${est.images[0]}" alt="${est.nome}" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZGRkIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9IjAuMzVlbSI+SW1hZ2VtIG7Do28gY2FycmVnYWRhPC90ZXh0Pjwvc3ZnPg=='">` : 
+                    `<img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZGRkIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9IjAuMzVlbSI+TmVuaHVtYSBpbWFnZW08L3RleHQ+PC9zdmc+" alt="Sem imagem">`
+                }
+                <div class="card-badge">${est.tipo || 'Estabelecimento'}</div>
+            </div>
+
+            <div class="card-content">
+                <h3 class="card-title">${est.nome}</h3>
+                
+                ${est.descricao ? `<p class="card-description">${est.descricao}</p>` : ''}
+
+                <div class="card-details">
+                    <div class="detail-item">
+                        <i>📍</i>
+                        <span>${est.endereco || 'Endereço não informado'}</span>
+                    </div>
+
+                    ${est.horario_funcionamento ? `
+                        <div class="detail-item">
+                            <i>🕒</i>
+                            <span>${est.horario_funcionamento}</span>
+                        </div>
+                    ` : ''}
+
+                    ${est.telefone ? `
+                        <div class="detail-item">
+                            <i>📞</i>
+                            <span>${est.telefone}</span>
+                        </div>
+                    ` : ''}
+
+                    ${est.whatsapp ? `
+                        <div class="detail-item">
+                            <i>💬</i>
+                            <span>${est.whatsapp}</span>
+                        </div>
+                    ` : ''}
+                </div>
+
+                <div class="card-actions">
+                    ${est.telefone ? `
+                        <button class="action-btn btn-call" onclick="call('${est.telefone}')">
+                            <i>📞</i> Ligar
+                        </button>
+                    ` : ''}
+
+                    ${est.whatsapp ? `
+                        <button class="action-btn btn-whatsapp" onclick="openWhatsApp('${est.whatsapp}')">
+                            <i>💬</i> WhatsApp
+                        </button>
+                    ` : ''}
+
+                    ${est.endereco ? `
+                        <button class="action-btn btn-map" onclick="openMap('${est.endereco}')">
+                            <i>🗺️</i> Mapa
+                        </button>
+                    ` : ''}
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+        
+        function call(phone) {
+            window.open(`tel:${phone}`, '_blank');
+        }
+        
+        function openWhatsApp(phone) {
+            const message = 'Olá! Gostaria de mais informações sobre seu estabelecimento.';
+            window.open(`https://wa.me/${phone.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+        
+        function openMap(address) {
+            window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`, '_blank');
+        }
+        
+        // Filtros e busca
+        document.getElementById('searchInput').addEventListener('input', filterEstablishments);
+        document.getElementById('typeFilter').addEventListener('change', filterEstablishments);
+        document.getElementById('sortFilter').addEventListener('change', filterEstablishments);
+        
+        function filterEstablishments() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const typeFilter = document.getElementById('typeFilter').value;
+            const sortFilter = document.getElementById('sortFilter').value;
+            
+            let filtered = allEstablishments.filter(est => {
+                const matchesSearch = est.nome.toLowerCase().includes(searchTerm) ||
+                                    (est.descricao && est.descricao.toLowerCase().includes(searchTerm)) ||
+                                    (est.endereco && est.endereco.toLowerCase().includes(searchTerm));
+                
+                const matchesType = !typeFilter || est.tipo === typeFilter;
+                
+                return matchesSearch && matchesType;
+            });
+            
+            // Ordenação
+            switch(sortFilter) {
+                case 'newest':
+                    filtered.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+                    break;
+                case 'oldest':
+                    filtered.sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+                    break;
+                case 'name':
+                    filtered.sort((a, b) => a.nome.localeCompare(b.nome));
+                    break;
+            }
+            
+            displayEstablishments(filtered);
+        }
+        
+        // Carregar estabelecimentos ao iniciar
+        loadEstablishments();
+    </script>
+</body>
+</html>
