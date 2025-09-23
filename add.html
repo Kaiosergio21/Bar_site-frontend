@@ -1,193 +1,254 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastrar Estabelecimento</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { 
-            font-family: 'Arial', sans-serif; 
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
-        }
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-        }
-        header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-        h1 {
-            color: #2d3436;
-            margin-bottom: 10px;
-        }
-        .back-link {
-            display: inline-block;
-            margin-bottom: 20px;
-            color: #4ecdc4;
-            text-decoration: none;
-        }
-        .form-group {
-            margin-bottom: 20px;
-        }
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: bold;
-            color: #2d3436;
-        }
-        input, select, textarea {
-            width: 100%;
-            padding: 15px;
-            border: 2px solid #ddd;
-            border-radius: 10px;
-            font-size: 16px;
-            transition: border-color 0.3s;
-        }
-        input:focus, select:focus, textarea:focus {
-            border-color: #4ecdc4;
-            outline: none;
-        }
-        button {
-            width: 100%;
-            padding: 20px;
-            background: #4ecdc4;
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-size: 18px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-        button:hover {
-            background: #1a535c;
-        }
-        .message {
-            padding: 15px;
-            margin-top: 20px;
-            border-radius: 10px;
-            text-align: center;
-            display: none;
-        }
-        .success { background: #d4edda; color: #155724; display: block; }
-        .error { background: #f8d7da; color: #721c24; display: block; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastrar Estabelecimento</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:Arial,sans-serif; background:#f0f2f5; padding:20px; }
+.container { max-width:800px; margin:0 auto; background:white; padding:30px; border-radius:15px; box-shadow:0 10px 25px rgba(0,0,0,0.1);}
+h1 { text-align:center; margin-bottom:20px; }
+.form-group { margin-bottom:15px; }
+label { display:block; margin-bottom:5px; font-weight:bold; }
+input, select, textarea, button { width:100%; padding:10px; border-radius:8px; border:1px solid #ccc; font-size:16px; }
+button { background:#4ecdc4; color:white; cursor:pointer; font-weight:bold; }
+button:hover { background:#1a535c; }
+.image-preview-container { margin-top:20px; display:none; }
+.image-slideshow { position:relative; height:300px; overflow:hidden; border-radius:10px; margin-bottom:10px; background:#eee; }
+.slide { position:absolute; top:0; left:0; width:100%; height:100%; opacity:0; transition:opacity 0.4s; background-size:cover; background-position:center; }
+.slide.active { opacity:1; }
+.slide-controls { display:flex; justify-content:space-between; margin-bottom:10px; }
+.slide-btn { background:#4ecdc4; color:white; border:none; cursor:pointer; border-radius:5px; padding:8px 15px; }
+.slide-btn:hover { background:#1a535c; }
+.slide-nav { display:flex; justify-content:center; gap:10px; margin-bottom:10px; }
+.slide-dot { width:12px; height:12px; border-radius:50%; background:#ddd; cursor:pointer; position:relative; }
+.slide-dot.active { background:#4ecdc4; }
+.slide-dot .delete-btn { position:absolute; top:-5px; right:-5px; width:15px; height:15px; background:red; color:white; font-size:12px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+.thumbnails { display:flex; flex-wrap:wrap; gap:10px; }
+.thumbnail { width:80px; height:80px; overflow:hidden; border:2px solid transparent; cursor:pointer; border-radius:8px; position:relative; }
+.thumbnail.active { border-color:#4ecdc4; }
+.thumbnail img { width:100%; height:100%; object-fit:cover; }
+.thumbnail .delete-btn { position:absolute; top:-5px; right:-5px; width:15px; height:15px; background:red; color:white; font-size:12px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+.message { margin-top:15px; text-align:center; padding:10px; border-radius:8px; display:none; }
+.message.success { background:#d4edda; color:#155724; display:block; }
+.message.error { background:#f8d7da; color:#721c24; display:block; }
+</style>
 </head>
 <body>
-    <div class="container">
-        <a href="/" class="back-link">← Voltar para o início</a>
-        
-        <header>
-            <h1>🍽️ Cadastrar Estabelecimento</h1>
-            <p>Adicione um novo estabelecimento ao nosso guia</p>
-        </header>
+<div class="container">
+<h1>🍽️ Cadastrar Estabelecimento</h1>
+<form id="establishmentForm">
+  <div class="form-group">
+    <label for="nome">Nome *</label>
+    <input type="text" id="nome" name="nome" required placeholder="Ex: Bar do Zé">
+  </div>
+  <div class="form-group">
+    <label for="tipo">Tipo *</label>
+    <select id="tipo" name="tipo" required>
+      <option value="">Selecione</option>
+      <option value="Bar">Bar</option>
+      <option value="Restaurante">Restaurante</option>
+      <option value="Lanchonete">Lanchonete</option>
+      <option value="Pizzaria">Pizzaria</option>
+      <option value="Churrascaria">Churrascaria</option>
+      <option value="Cafeteria">Cafeteria</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="descricao">Descrição</label>
+    <textarea id="descricao" name="descricao" rows="3"></textarea>
+  </div>
+  <div class="form-group">
+    <label for="endereco">Endereço *</label>
+    <input type="text" id="endereco" name="endereco" required>
+  </div>
+  <div class="form-group">
+    <label for="telefone">Telefone</label>
+    <input type="tel" id="telefone" name="telefone">
+  </div>
+  <div class="form-group">
+    <label for="whatsapp">WhatsApp</label>
+    <input type="tel" id="whatsapp" name="whatsapp">
+  </div>
+  <div class="form-group">
+    <label for="horario_funcionamento">Horário</label>
+    <input type="text" id="horario_funcionamento" name="horario_funcionamento">
+  </div>
+  <div class="form-group">
+    <label for="images">Fotos *</label>
+    <input type="file" id="images" name="images" multiple accept="image/*">
+    <small>Selecione múltiplas imagens</small>
+  </div>
 
-        <form id="establishmentForm">
-            <div class="form-group">
-                <label for="nome">Nome do Estabelecimento *</label>
-                <input type="text" id="nome" name="nome" required placeholder="Ex: Bar do Zé">
-            </div>
-
-            <div class="form-group">
-                <label for="tipo">Tipo de Estabelecimento *</label>
-                <select id="tipo" name="tipo" required>
-                    <option value="">Selecione o tipo</option>
-                    <option value="Bar">Bar</option>
-                    <option value="Restaurante">Restaurante</option>
-                    <option value="Lanchonete">Lanchonete</option>
-                    <option value="Pizzaria">Pizzaria</option>
-                    <option value="Churrascaria">Churrascaria</option>
-                    <option value="Cafeteria">Cafeteria</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="descricao">Descrição</label>
-                <textarea id="descricao" name="descricao" rows="3" placeholder="Descreva o estabelecimento..."></textarea>
-            </div>
-
-            <div class="form-group">
-                <label for="endereco">Endereço *</label>
-                <input type="text" id="endereco" name="endereco" required placeholder="Ex: Rua das Flores, 123">
-            </div>
-
-            <div class="form-group">
-                <label for="telefone">Telefone</label>
-                <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999">
-            </div>
-
-            <div class="form-group">
-                <label for="whatsapp">WhatsApp</label>
-                <input type="tel" id="whatsapp" name="whatsapp" placeholder="(11) 99999-9999">
-            </div>
-
-            <div class="form-group">
-                <label for="horario_funcionamento">Horário de Funcionamento</label>
-                <input type="text" id="horario_funcionamento" name="horario_funcionamento" placeholder="Ex: Seg à Sex: 18h-00h">
-            </div>
-
-
-
-            <div class="form-group">
-                <label for="images">Fotos do Estabelecimento *</label>
-                <input type="file" id="images" name="images" multiple accept="image/*" required>
-                <small style="color: #666;">Selecione pelo menos uma imagem</small>
-            </div>
-
-            <button type="submit">✅ Cadastrar Estabelecimento</button>
-        </form>
-
-        <div id="message" class="message"></div>
+  <div class="image-preview-container">
+    <div class="image-slideshow" id="slideshow"></div>
+    <div class="slide-controls">
+      <button type="button" class="slide-btn" id="prevBtn">Anterior</button>
+      <button type="button" class="slide-btn" id="nextBtn">Próxima</button>
     </div>
+    <div class="slide-nav" id="slideNav"></div>
+    <div class="thumbnails" id="thumbnails"></div>
+  </div>
 
-    <script>
-        document.getElementById('establishmentForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            
-            const formData = new FormData();
-            const formElements = this.elements;
-            
-            // Adicionar todos os campos do formulário
-            for (let element of formElements) {
-                if (element.name && element.type !== 'file') {
-                    formData.append(element.name, element.value);
-                }
-            }
-            
-            // Adicionar imagens
-            const files = document.getElementById('images').files;
-            for (let i = 0; i < files.length; i++) {
-                formData.append('images', files[i]);
-            }
+  <button type="submit">✅ Cadastrar</button>
+</form>
+<div id="message" class="message"></div>
+</div>
 
-            try {
-                const response = await fetch('/api/establishments', {
-                    method: 'POST',
-                    body: formData
-                });
+<script>
+let sliderImages = []; // URLs
+let uploadedFiles = []; // arquivos reais
+let currentSlide = 0;
 
-                const messageDiv = document.getElementById('message');
-                if (response.ok) {
-                    messageDiv.className = 'message success';
-                    messageDiv.textContent = '✅ Estabelecimento cadastrado com sucesso!';
-                    this.reset();
-                } else {
-                    throw new Error('Erro ao cadastrar estabelecimento');
-                }
-            } catch (error) {
-                const messageDiv = document.getElementById('message');
-                messageDiv.className = 'message error';
-                messageDiv.textContent = '❌ Erro: ' + error.message;
-            }
-        });
-    </script>
+const slideshow = document.getElementById('slideshow');
+const slideNav = document.getElementById('slideNav');
+const thumbnailsContainer = document.getElementById('thumbnails');
+const previewContainer = document.querySelector('.image-preview-container');
+const imagesInput = document.getElementById('images');
+
+imagesInput.addEventListener('change', (e) => {
+  const newFiles = Array.from(e.target.files);
+
+  // Filtra arquivos duplicados
+  newFiles.forEach(file => {
+    const exists = uploadedFiles.some(f => f.name === file.name && f.size === file.size);
+    if(!exists) uploadedFiles.push(file);
+  });
+
+  const newURLs = newFiles.map(file => URL.createObjectURL(file));
+  previewContainer.style.display = 'block';
+  addImagesToSlider(newURLs);
+
+  imagesInput.value=''; // Limpa input
+});
+
+function addImagesToSlider(newImages){
+  sliderImages = sliderImages.concat(newImages);
+  renderSlider(sliderImages);
+  showSlide(currentSlide);
+}
+
+function renderSlider(images){
+  slideshow.innerHTML='';
+  slideNav.innerHTML='';
+  thumbnailsContainer.innerHTML='';
+
+  images.forEach((url,index)=>{
+    // Slide
+    const slide=document.createElement('div');
+    slide.className='slide';
+    slide.style.backgroundImage=`url(${url})`;
+    slideshow.appendChild(slide);
+
+    // Dot com delete
+    const dot=document.createElement('div');
+    dot.className='slide-dot';
+    dot.dataset.index=index;
+
+    const deleteBtnDot = document.createElement('div');
+    deleteBtnDot.className='delete-btn';
+    deleteBtnDot.textContent='×';
+    deleteBtnDot.addEventListener('click',(e)=>{
+      e.stopPropagation();
+      removeImage(index);
+    });
+    dot.appendChild(deleteBtnDot);
+
+    dot.addEventListener('click',()=>showSlide(index));
+    slideNav.appendChild(dot);
+
+    // Thumbnail
+    const thumb=document.createElement('div');
+    thumb.className='thumbnail';
+    thumb.dataset.index=index;
+
+    const img=document.createElement('img');
+    img.src=url;
+    thumb.appendChild(img);
+
+    const deleteBtnThumb = document.createElement('div');
+    deleteBtnThumb.className='delete-btn';
+    deleteBtnThumb.textContent='×';
+    deleteBtnThumb.addEventListener('click',(e)=>{
+      e.stopPropagation();
+      removeImage(index);
+    });
+    thumb.appendChild(deleteBtnThumb);
+
+    thumb.addEventListener('click',()=>showSlide(index));
+    thumbnailsContainer.appendChild(thumb);
+  });
+}
+
+function showSlide(index){
+  if(sliderImages.length===0) return;
+  if(index<0) index=sliderImages.length-1;
+  if(index>=sliderImages.length) index=0;
+  currentSlide=index;
+
+  const slides=document.querySelectorAll('.slide');
+  const dots=document.querySelectorAll('.slide-dot');
+  const thumbs=document.querySelectorAll('.thumbnail');
+
+  slides.forEach((s,i)=>s.classList.toggle('active',i===index));
+  dots.forEach((d,i)=>d.classList.toggle('active',i===index));
+  thumbs.forEach((t,i)=>t.classList.toggle('active',i===index));
+}
+
+// Remove imagem
+function removeImage(index){
+  uploadedFiles.splice(index,1);
+  sliderImages.splice(index,1);
+  if(currentSlide>=sliderImages.length) currentSlide=sliderImages.length-1;
+  if(sliderImages.length===0) previewContainer.style.display='none';
+  renderSlider(sliderImages);
+  showSlide(currentSlide);
+}
+
+// Navegação slider
+document.getElementById('prevBtn').addEventListener('click',()=>showSlide(currentSlide-1));
+document.getElementById('nextBtn').addEventListener('click',()=>showSlide(currentSlide+1));
+
+// Envio do formulário
+document.getElementById('establishmentForm').addEventListener('submit',async(e)=>{
+  e.preventDefault();
+  if(uploadedFiles.length===0){
+    showMessage('Selecione pelo menos uma imagem','error');
+    return;
+  }
+
+  const formData=new FormData();
+  Array.from(document.getElementById('establishmentForm').elements).forEach(el=>{
+    if(el.name && el.type!=='file') formData.append(el.name,el.value);
+  });
+  uploadedFiles.forEach(file=>formData.append('images',file));
+
+  try{
+    const response=await fetch('/api/establishments',{
+      method:'POST',
+      body:formData
+    });
+    const messageDiv=document.getElementById('message');
+    if(response.ok){
+      showMessage('✅ Estabelecimento cadastrado com sucesso!','success');
+      document.getElementById('establishmentForm').reset();
+      uploadedFiles=[]; sliderImages=[];
+      previewContainer.style.display='none';
+    } else {
+      const data=await response.json();
+      showMessage('❌ '+(data.error||'Erro ao cadastrar'),'error');
+    }
+  } catch(err){
+    showMessage('❌ '+err.message,'error');
+  }
+});
+
+function showMessage(msg,type){
+  const div=document.getElementById('message');
+  div.textContent=msg;
+  div.className='message '+type;
+}
+</script>
 </body>
 </html>
