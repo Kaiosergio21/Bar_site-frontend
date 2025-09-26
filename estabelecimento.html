@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Estabelecimento</title>
+  <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css"/>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      color: #2d3436;
+    }
+
+    p {
+      margin-bottom: 10px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+    }
+
+    .btn-call { background: #4ecdc4; }
+    .btn-whatsapp { background: #25d366; }
+    .btn-map { background: #ff6b6b; }
+
+    /* Swiper */
+    .swiper {
+      width: 100%;
+      height: 300px;
+      margin-top: 20px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .swiper-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="nome">Carregando...</h1>
+
+    <div class="swiper">
+    <div class="swiper-wrapper" id="slider"></div>
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
+  </div>
+
+  <p id="descricao"></p>
+  <p><b>Endereço:</b> <span id="endereco"></span></p>
+  <p><b>Telefone:</b> <span id="telefone"></span></p>
+  <p><b>WhatsApp:</b> <span id="whatsapp"></span></p>
+
+  <div class="buttons">
+    <button class="btn btn-call" id="btnCall">📞 Ligar</button>
+    <button class="btn btn-whatsapp" id="btnWhatsApp">💬 WhatsApp</button>
+    <button class="btn btn-map" id="btnMap">🗺️ Mapa</button>
+  </div>
+
+
+
+  <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+  <script>
+
+  
+  </script>
+
+<script src="js/estabelecimento.js"></script>  
+
+</body>
+</html>
